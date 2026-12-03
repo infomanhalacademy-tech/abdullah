@@ -18,10 +18,11 @@ Trusted administrators must assign the app_metadata.role claim in Supabase Auth.
 
 - logo manhal.jpeg is the academy logo.
 - soo dhawaynta culimada.mp4 and warbixinta academyda.mp4 remain at their existing project paths; players use native controls and do not autoplay.
-- assets/docs/Manhal_Academy_Xeerka_iyo_Shuruucda_Ardayda.pdf is the supplied student-rules file.
+- public/assets/docs/Xeerka_Ardayda_Manhal_Academy.pdf is the supplied student-rules file.
+- public/assets/docs/Manhal_Academy_Macluumaadka.pdf is the supplied academy-information file.
 
 ## Owner setup still needed
 
-No payment provider, fee, currency, refund policy, or outgoing email service was configured in the project. The Somali academy information paper is available from the registration page and at assets/docs/Manhal_Academy_Macluumaadka.pdf. The site states the provider gap clearly and does not show a checkout or claim that email was sent. Configure approved terms and server-side credentials before enabling payment or email delivery.
+No payment provider, fee, currency, refund policy, or outgoing email service was configured in the project. The Somali academy information paper is available from the registration page and at public/assets/docs/Manhal_Academy_Macluumaadka.pdf. The site states the provider gap clearly and does not show a checkout or claim that email was sent. Configure approved terms and server-side credentials before enabling payment or email delivery.
 
 Admin account roles are managed in Supabase Auth, and public page copy remains in the website files until a trusted content-management endpoint is configured.

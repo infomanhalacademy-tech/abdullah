@@ -1,3 +1,3 @@
 Ku rid faylka rasmiga ah ee xeerarka ardayda halkan:
-Manhal_Academy_Xeerka_iyo_Shuruucda_Ardayda.pdf
+public/assets/docs/Xeerka_Ardayda_Manhal_Academy.pdf
 Bogagga website-ka waxay filayaan isla magacaas.

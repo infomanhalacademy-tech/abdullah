@@ -13,6 +13,10 @@
 
     <!-- Faylashan waa inay la socdaan bogga. -->
     <link rel="stylesheet" href="./styles.css">
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.5.12/dist/css/intlTelInput.css"
+    >
     <script type="module" src="./js/register.js"></script>
   </head>
 
@@ -59,7 +63,7 @@
               iyo waajibaadka ardayga.
             </p>
             <a
-              href="./assets/docs/Manhal_Academy_Xeerka_iyo_Shuruucda_Ardayda.pdf"
+              href="./assets/docs/Xeerka_Ardayda_Manhal_Academy.pdf"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -126,69 +130,11 @@
             <label class="field">
               <span>Lambarka Telefoonka <b>*</b></span>
               <div class="phone-row">
-<link
-  rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.5.12/dist/css/intlTelInput.css"
->
-
-<style>
-  .phone-row .iti {
-    width: 100%;
-  }
-</style>
-
-<div class="phone-row">
-  <select name="dial_code" id="dial-code" hidden>
-    <option value="+252" selected>+252</option>
-  </select>
-
-  <input
-    id="phone-local"
-    name="phone_local"
-    type="tel"
-    required
-    placeholder="Lambarka telefoonka"
-  >
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.5.12/dist/js/intlTelInput.min.js"></script>
-
-<script>
-  const phoneInput = document.querySelector("#phone-local");
-  const dialCodeSelect = document.querySelector("#dial-code");
-
-  const phonePicker = window.intlTelInput(phoneInput, {
-    initialCountry: "so",
-    countryOrder: ["so"],
-    countrySearch: true,
-    countrySelectorMode: "AUTO",
-    separateDialCode: true,
-  });
-
-  function updateDialCode(country) {
-    if (!country?.dialCode) return;
-
-    const code = "+" + country.dialCode;
-    let option = [...dialCodeSelect.options].find(
-      (item) => item.value === code
-    );
-
-    if (!option) {
-      option = new Option(code, code);
-      dialCodeSelect.add(option);
-    }
-
-    dialCodeSelect.value = code;
-  }
-
-  phoneInput.addEventListener("countrychange", (event) => {
-    updateDialCode(event.detail);
-  });
-
-  updateDialCode(phonePicker.getSelectedCountry());
-</script>
-
+                <select name="dial_code" id="dial-code" hidden>
+                  <option value="+252" selected>+252</option>
+                </select>
                 <input
+                  id="phone-local"
                   name="phone_local"
                   type="tel"
                   inputmode="tel"
@@ -369,6 +315,38 @@
         </form>
       </div>
     </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.5.12/dist/js/intlTelInput.min.js"></script>
+    <script>
+      const phoneInput = document.querySelector("#phone-local");
+      const dialCodeSelect = document.querySelector("#dial-code");
+      const phonePicker = window.intlTelInput(phoneInput, {
+        initialCountry: "so",
+        countryOrder: ["so"],
+        countrySearch: true,
+        separateDialCode: true,
+      });
+
+      function updateDialCode() {
+        const country = phonePicker.getSelectedCountry();
+        if (!country?.dialCode) return;
+
+        const code = "+" + country.dialCode;
+        let option = [...dialCodeSelect.options].find(
+          (item) => item.value === code
+        );
+
+        if (!option) {
+          option = new Option(code, code);
+          dialCodeSelect.add(option);
+        }
+
+        dialCodeSelect.value = code;
+      }
+
+      phoneInput.addEventListener("countrychange", updateDialCode);
+      updateDialCode();
+    </script>
 
     <!-- Cagta bogga. -->
     <footer class="minimal-footer contact-page-footer">

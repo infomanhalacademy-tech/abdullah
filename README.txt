@@ -2,8 +2,8 @@ Akadeemiyadda Manhal
 
 Website-ka dadweynaha iyo bogagga portal-ka waxay ku jiraan mashruucan. Ku eeg browser ama ku dhis Vite adigoo adeegsanaya amarrada README.md.
 
-Xeerka ardayga: assets/docs/Manhal_Academy_Xeerka_iyo_Shuruucda_Ardayda.pdf
-Macluumaadka akadeemiyadda: assets/docs/Manhal_Academy_Macluumaadka.pdf
+Xeerka ardayga: public/assets/docs/Xeerka_Ardayda_Manhal_Academy.pdf
+Macluumaadka akadeemiyadda: public/assets/docs/Manhal_Academy_Macluumaadka.pdf
 Muuqaallada asalka ah: soo dhawaynta culimada.mp4 iyo warbixinta academyda.mp4
 Astaanta: logo manhal.jpeg
 
