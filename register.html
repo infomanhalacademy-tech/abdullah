@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="so" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102a56">
+    <meta
+      name="description"
+      content="Foomka isdiiwaangelinta ardayda Akadeemiyadda Manhal."
+    >
+
+    <title>Isdiiwaangelinta | Akadeemiyadda Manhal</title>
+
+    <!-- Faylashan waa inay la socdaan bogga. -->
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./js/register.js"></script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#registration">U gudub foomka</a>
+
+    <!-- Madaxa bogga: magaca, astaanta, iyo link-ga bogga hore. -->
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a
+          class="brand"
+          href="./index.html"
+          aria-label="Akadeemiyadda Manhal"
+        >
+          <img
+            src="./logo%20manhal.jpeg"
+            alt="Astaanta Manhal Academy"
+          >
+          <span>
+            <strong>Akadeemiyadda Manhal</strong>
+            <small lang="ar" dir="rtl">أكاديمية مَنهل</small>
+          </span>
+        </a>
+
+        <a class="back-home" href="./index.html">← Bogga hore</a>
+      </div>
+    </header>
+
+    <main class="registration-page" id="registration">
+      <div class="container registration-layout">
+        <!-- Hordhaca iyo dukumentiyada akadeemiyadda. -->
+        <aside class="registration-intro">
+          <p class="eyebrow">KU SOO BIIR MANHAL</p>
+          <h1>Isdiiwaangelinta ardayga</h1>
+          <p>
+            Ku buuxi xogtaada foomkan si aad u codsato ku biirista
+            Akadeemiyadda Manhal.
+          </p>
+
+          <div class="registration-note">
+            <strong>Fiiro gaar ah</strong>
+            <p>
+              Ka hor intaadan dirin foomka, fadlan akhri oo aqbal xeerarka
+              iyo waajibaadka ardayga.
+            </p>
+            <a
+              href="./assets/docs/Manhal_Academy_Xeerka_iyo_Shuruucda_Ardayda.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Akhri xeerarka ardayga (PDF) ↗
+            </a>
+            <a
+              href="./assets/docs/Manhal_Academy_Macluumaadka.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Soo dejiso macluumaadka akadeemiyadda (PDF) ↗
+            </a>
+          </div>
+
+          <p class="arabic-title" lang="ar" dir="rtl">أكاديمية مَنهل</p>
+        </aside>
+
+        <!--
+          Foomka diiwaangelinta.
+          Haddii aad beddelayso name ama id, ka eeg js/register.js sidoo kale.
+        -->
+        <form
+          class="registration-form"
+          id="student-registration"
+          novalidate
+        >
+          <label class="honeypot-field" aria-hidden="true">
+            Leave this field blank
+            <input
+              name="honeypot"
+              tabindex="-1"
+              autocomplete="off"
+            >
+          </label>
+
+          <!-- 01: Xogta ardayga. -->
+          <div class="form-heading">
+            <span class="form-step">01</span>
+            <div>
+              <h2>Xogta Ardayga</h2>
+              <p>Geli xogtaada aasaasiga ah.</p>
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <label class="field full">
+              <span>Magaca oo buuxa <b>*</b></span>
+              <input
+                name="full_name"
+                autocomplete="name"
+                required
+                minlength="3"
+                maxlength="150"
+                placeholder="Magacaaga oo buuxa"
+                aria-describedby="error-full_name"
+              >
+              <small
+                class="field-error"
+                id="error-full_name"
+                data-error="full_name"
+              ></small>
+            </label>
+
+            <label class="field">
+              <span>Lambarka Telefoonka <b>*</b></span>
+              <div class="phone-row">
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.5.12/dist/css/intlTelInput.css"
+>
+
+<style>
+  .phone-row .iti {
+    width: 100%;
+  }
+</style>
+
+<div class="phone-row">
+  <select name="dial_code" id="dial-code" hidden>
+    <option value="+252" selected>+252</option>
+  </select>
+
+  <input
+    id="phone-local"
+    name="phone_local"
+    type="tel"
+    required
+    placeholder="Lambarka telefoonka"
+  >
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.5.12/dist/js/intlTelInput.min.js"></script>
+
+<script>
+  const phoneInput = document.querySelector("#phone-local");
+  const dialCodeSelect = document.querySelector("#dial-code");
+
+  const phonePicker = window.intlTelInput(phoneInput, {
+    initialCountry: "so",
+    countryOrder: ["so"],
+    countrySearch: true,
+    countrySelectorMode: "AUTO",
+    separateDialCode: true,
+  });
+
+  function updateDialCode(country) {
+    if (!country?.dialCode) return;
+
+    const code = "+" + country.dialCode;
+    let option = [...dialCodeSelect.options].find(
+      (item) => item.value === code
+    );
+
+    if (!option) {
+      option = new Option(code, code);
+      dialCodeSelect.add(option);
+    }
+
+    dialCodeSelect.value = code;
+  }
+
+  phoneInput.addEventListener("countrychange", (event) => {
+    updateDialCode(event.detail);
+  });
+
+  updateDialCode(phonePicker.getSelectedCountry());
+</script>
+
+                <input
+                  name="phone_local"
+                  type="tel"
+                  inputmode="tel"
+                  autocomplete="tel-national"
+                  required
+                  placeholder="61 2345678"
+                  aria-describedby="phone-help error-phone"
+                >
+              </div>
+              <small id="phone-help" class="field-hint">
+                Dooro furaha waddanka, kadib geli lambarkaaga.
+              </small>
+              <small
+                class="field-error"
+                id="error-phone"
+                data-error="phone"
+              ></small>
+            </label>
+
+            <label class="field">
+              <span>Email</span>
+              <input
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="magac@example.com"
+                aria-describedby="email-help error-email"
+              >
+              <small class="field-hint" id="email-help">
+                Email-ku waa ikhtiyaari marka codsiga la dirayo. Adeegga
+                email-ka weli lama habayn.
+              </small>
+              <small
+                class="field-error"
+                id="error-email"
+                data-error="email"
+              ></small>
+            </label>
+
+            <fieldset class="field fieldset">
+              <legend>Jinsiga</legend>
+              <div class="choice-row">
+                <label>
+                  <input type="radio" name="gender" value="Lab">
+                  <span>Lab</span>
+                </label>
+                <label>
+                  <input type="radio" name="gender" value="Dhedig">
+                  <span>Dhedig</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="form-divider"></div>
+
+          <!-- 02: Goobta uu ardaygu joogo. -->
+          <div class="form-heading">
+            <span class="form-step">02</span>
+            <div>
+              <h2>Goobta Aad Joogto</h2>
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <label class="field">
+              <span>Dalka</span>
+              <input
+                name="country"
+                autocomplete="country-name"
+                placeholder="Dalka aad joogto"
+                maxlength="100"
+              >
+            </label>
+
+            <label class="field">
+              <span>Magaalada</span>
+              <input
+                name="city"
+                autocomplete="address-level2"
+                placeholder="Magaalada aad joogto"
+                maxlength="100"
+              >
+            </label>
+          </div>
+
+          <div class="form-divider"></div>
+
+          <!-- 03: Qaybta iyo heerka waxbarashada. -->
+          <div class="form-heading">
+            <span class="form-step">03</span>
+            <div>
+              <h2>Xogta Waxbarashada</h2>
+              <p>Dooro qaybta iyo heerka aad rabto.</p>
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <label class="field full">
+              <span>Qaybta Waxbarashada <b>*</b></span>
+              <select
+                name="education_department"
+                required
+                aria-describedby="error-education_department"
+              >
+                <option value="">Dooro qaybta waxbarashada</option>
+                <option value="Qur'aan">Waaxda Qur’aanka Kariimka</option>
+                <option value="Shareeco">Waaxda Culuumta Shareecada</option>
+              </select>
+              <small
+                class="field-error"
+                id="error-education_department"
+                data-error="education_department"
+              ></small>
+            </label>
+
+            <label class="field full">
+              <span>Heerka Waxbarashada <small>(ikhtiyaari)</small></span>
+              <select name="education_level">
+                <option value="">Dooro heerka waxbarashada</option>
+                <option value="Bilow">Bilow</option>
+                <option value="Dhexe">Dhexe</option>
+                <option value="Sare">Sare</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- Oggolaanshaha xeerarka. -->
+          <label class="rules-accept">
+            <input
+              type="checkbox"
+              name="accept_rules"
+              required
+              aria-describedby="error-accept_rules"
+            >
+            <span>
+              Waxaan akhriyey, fahmay, aqbalayna xeerarka iyo waajibaadka
+              ardayga ee Manhal Academy. <b>*</b>
+            </span>
+          </label>
+          <small
+            class="field-error"
+            id="error-accept_rules"
+            data-error="accept_rules"
+          ></small>
+
+          <!-- Beddel lacagta ama tilmaamaha haddii habraacu isbeddelo. -->
+          <div class="registration-setup-note">
+            <strong>Ogeysiis ku saabsan tallaabada xigta</strong>
+            <p>
+              Waxaa lagaa rabaa inaad bixiso lacagta diiwaangelinta oo ah $5.
+              La soco Gmail-kaaga ama WhatsApp-kaaga; farriinta aqbalaadda
+              codsiga ayaa halkaas kuugu iman doonta.
+            </p>
+          </div>
+
+          <button
+            class="button button-primary submit-button"
+            type="submit"
+          >
+            <span class="button-label">Isdiiwaangeli hadda</span>
+            <span class="button-loading" hidden>Waa la dirayaa…</span>
+            <span aria-hidden="true">←</span>
+          </button>
+
+          <div
+            class="form-feedback"
+            id="form-feedback"
+            role="status"
+            aria-live="polite"
+            tabindex="-1"
+          ></div>
+
+          <p class="form-footnote">
+            * Calaamadda xiddigta leh waa xog khasab ah.
+            <a href="./index.html">Ku noqo bogga hore</a>.
+          </p>
+        </form>
+      </div>
+    </main>
+
+    <!-- Cagta bogga. -->
+    <footer class="minimal-footer contact-page-footer">
+      <div class="container contact-footer-container">
+        <a class="contact-footer-brand" href="./index.html">
+          <strong>Akadeemiyadda Manhal</strong>
+          <small lang="ar" dir="rtl">أكاديمية مَنهل</small>
+        </a>
+        <nav class="contact-footer-links" aria-label="Xiriirrada Akadeemiyadda">
+          <a href="tel:+252905566855"><strong>Telefoon</strong><span>+252 905566855</span></a>
+          <a href="https://wa.me/252905566855" target="_blank" rel="noopener noreferrer"><strong>WhatsApp</strong><span>+252 905566855</span></a>
+          <a href="mailto:manhalacademy@gmail.com"><strong>Gmail</strong><span>manhalacademy@gmail.com</span></a>
+          <a href="https://t.me/MANHAL_ACADEMY1" target="_blank" rel="noopener noreferrer"><strong>Telegram</strong><span>@MANHAL_ACADEMY1</span></a>
+        </nav>
+        <span class="contact-footer-copy">© 2026 — جميع الحقوق محفوظة</span>
+      </div>
+    </footer>
+  </body>
+</html>
