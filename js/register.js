@@ -45,6 +45,13 @@ function lockSubmittedForm() {
   submitButton.disabled = true;
 }
 
+function showSubmittedState() {
+  lockSubmittedForm();
+  submitLabel.textContent = "Waa la diray";
+  submitLabel.hidden = false;
+  loadingLabel.hidden = true;
+}
+
 function setError(name, message) {
   const errorNode = document.querySelector(
     '[data-error="' + name + '"]'
@@ -125,7 +132,7 @@ function validate() {
 }
 
 if (submitted) {
-  lockSubmittedForm();
+  showSubmittedState();
   showSuccess("Codsigaaga hore ayaa loo diray. Tixraac: " + reference);
 }
 
@@ -166,7 +173,7 @@ form.addEventListener("submit", async event => {
     submitted = true;
     localStorage.setItem(submittedKey, "true");
 
-    lockSubmittedForm();
+    showSubmittedState();
 
     showSuccess(
       "Waad ku mahadsan tahay! Codsigaaga si guul leh ayaa loo helay."
