@@ -19,7 +19,7 @@ if (session) {
     setText(document.querySelector("#application-status"), application.status);
     setText(document.querySelector("#student-department"), application.department === "Qur'aan" ? "Xifdiga Qur’aanka Kariimka" : "Culuumta Shareecada");
     details.replaceChildren();
-    for (const [label, value] of [["Tixraaca", application.reference], ["Magaca", application.fullname], ["Taariikhda", new Intl.DateTimeFormat("so-SO", { dateStyle: "medium" }).format(new Date(application.created_at))]]) {
+    for (const [label, value] of [["Tixraaca", application.reference], ["Magaca", application.full_name], ["Taariikhda", new Intl.DateTimeFormat("so-SO", { dateStyle: "medium" }).format(new Date(application.created_at))]]) {
       details.append(makeElement("p", "", label + ": " + value));
     }
     populateContactForm(application);

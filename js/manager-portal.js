@@ -14,7 +14,7 @@ async function loadRegistrations() {
   const tbody = document.querySelector("#registration-rows");
   tbody.replaceChildren(makeElement("tr"));
   const { data, error } = await supabase.from("student_registrations")
-    .select("id,reference,fullname,phone,department,status,created_at")
+    .select("id,reference,full_name,Phone,department,status,created_at")
     .order("created_at", { ascending: false }).limit(100);
   if (error) {
     tbody.replaceChildren();
@@ -31,7 +31,7 @@ async function loadRegistrations() {
   }
   for (const item of data) {
     const row = makeElement("tr");
-    row.append(makeElement("td", "", item.reference), makeElement("td", "", item.fullname), makeElement("td", "", item.phone),
+    row.append(makeElement("td", "", item.reference), makeElement("td", "", item.full_name), makeElement("td", "", item.Phone),
       makeElement("td", "", item.department === "Qur'aan" ? "Xifdiga Qur’aanka Kariimka" : "Culuumta Shareecada"));
     const statusCell = makeElement("td");
     const select = document.createElement("select");

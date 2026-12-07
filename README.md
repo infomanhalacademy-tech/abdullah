@@ -10,7 +10,7 @@ Run `node node_modules/vite/bin/vite.js --host 127.0.0.1` from this folder. Run 
 
 The project uses the existing VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY settings. The publishable key is intended for the browser; never add a service-role key to VITE_ variables or frontend code.
 
-Before using registration or portals, apply supabase/migrations/20261125_portal_security.sql to the Supabase project. It preserves inserts into student_registrations, maps the registration form to the existing database fields, adds a unique application reference, restricts anonymous access to insert-only, adds group/material tables, and records sensitive review actions in an audit table.
+Before using registration or portals, apply supabase/migrations/20261125_portal_security.sql to the Supabase project. Run it from the Supabase Dashboard SQL Editor with a project-owner account; the academy manager's website role cannot apply database migrations. It preserves inserts into student_registrations, maps the registration form to the existing database fields, adds a unique application reference, restricts anonymous access to insert-only, adds group/material tables, and records sensitive review actions in an audit table. The migration also installs the audited registration-review function used by the manager and admin portals.
 
 Trusted administrators must assign the app_metadata.role claim in Supabase Auth. Supported values are student, teacher, manager, and admin. Create student accounts through the trusted Supabase admin workflow, assign their role, then use the admin portal to link their account to a registration. The browser cannot grant roles or use the service-role key.
 

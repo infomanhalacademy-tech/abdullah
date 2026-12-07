@@ -30,7 +30,7 @@ async function loadRoster(groupId, groupName) {
   container.className = ""; container.replaceChildren();
   for (const student of data) {
     const row = makeElement("article", "portal-item");
-    row.append(makeElement("div", "", student.fullname), makeElement("span", "portal-status", student.status));
+    row.append(makeElement("div", "", student.full_name), makeElement("span", "portal-status", student.status));
     container.append(row);
   }
 }

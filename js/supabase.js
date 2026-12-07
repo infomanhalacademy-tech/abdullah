@@ -2,11 +2,17 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const buildEnv = import.meta.env || {};
 
-const url = buildEnv.VITE_SUPABASE_URL;
-const anonKey = buildEnv.VITE_SUPABASE_ANON_KEY;
+const fallbackUrl = "https://yfwndkytwmdtfbkphcms.supabase.co";
+const fallbackPublishableKey = "sb_publishable_uAxy9kzem_StInFowbYV9g_nJyA2m1d";
 
-export const isSupabaseConfigured = Boolean(url && anonKey);
+const url = buildEnv.VITE_SUPABASE_URL || fallbackUrl;
+const publishableKey =
+  buildEnv.VITE_SUPABASE_PUBLISHABLE_KEY ||
+  buildEnv.VITE_SUPABASE_ANON_KEY ||
+  fallbackPublishableKey;
+
+export const isSupabaseConfigured = Boolean(url && publishableKey);
 
 export const supabase = isSupabaseConfigured
-  ? createClient(url, anonKey)
+  ? createClient(url, publishableKey)
   : null;

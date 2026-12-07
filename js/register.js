@@ -115,9 +115,11 @@ function validate() {
       gender: form.elements.gender.value || null,
       country: form.elements.country.value.trim() || null,
       city: form.elements.city.value.trim() || null,
-      education_department: department,
+      department,
       education_level: form.elements.education_level.value || null,
-      accept_rules: accepted
+      reference,
+      rules_accepted: accepted,
+      honeypot: form.elements.honeypot.value || ""
     }
   };
 }
@@ -173,10 +175,20 @@ form.addEventListener("submit", async event => {
   } catch (error) {
     console.error("Registration error:", error);
 
-    setFeedback(
-      "Diristu ma guulaysan. Fadlan mar kale isku day.",
-      "error"
-    );
+    let message = "Diristu ma guulaysan. Fadlan mar kale isku day.";
+    if (error.code === "PGRST204") {
+      message = "Tiir xogeed ayaa ka maqan Supabase. Maamulaha mashruuca ha xaqiijiyo migration-ka, kadibna ha cusboonaysiiyo schema cache-ka.";
+    } else if (error.code === "PGRST205") {
+      message = "Jadwalka codsiyada kama muuqdo Supabase. Maamulaha mashruuca ha ku dabaqo faylka supabase/migrations/20261125_portal_security.sql ee Supabase SQL Editor.";
+    } else if (error.code === "23505") {
+      message = "Codsigan waa la diiwaangeliyey hore. Cusbooneysii bogga haddii aad rabto codsi cusub.";
+    } else if (error.code === "42501") {
+      message = "Supabase ayaan oggolayn dirida. Hubi migration-ka iyo Row Level Security.";
+    } else if (error.code === "23514") {
+      message = "Xogta foomka meelaysan sax ahayn. Hubi lambarka, qaybta waxbarashada, iyo xeerarka.";
+    }
+
+    setFeedback(message, "error");
 
     submitButton.disabled = false;
     submitLabel.hidden = false;

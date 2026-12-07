@@ -314,12 +314,7 @@
     </div>
 
     <script type="module">
-        import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-
-        const supabase = createClient(
-            import.meta.env.VITE_SUPABASE_URL,
-            import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
-        );
+        import { supabase } from "./js/supabase.js";
 
 
         const pageSize = 25;
@@ -384,7 +379,7 @@
             const search = searchInput.value.trim().toLocaleLowerCase();
             const filteredRows = allRows.filter((student) => {
                 const matchesStatus = !selectedStatus || student.status === selectedStatus;
-                const searchable = [student.fullname, student.phone, student.email, student.reference].filter(Boolean).join(" ").toLocaleLowerCase();
+                const searchable = [student.full_name, student.phone, student.email, student.reference].filter(Boolean).join(" ").toLocaleLowerCase();
                 return matchesStatus && (!search || searchable.includes(search));
             });
             totalFiltered = filteredRows.length;
@@ -437,7 +432,7 @@
             const identity = document.createElement("div");
             const name = document.createElement("span");
             name.className = "student-name";
-            name.textContent = student.fullname;
+            name.textContent = student.full_name;
             identity.append(name);
             if (student.education_level) {
                 const level = document.createElement("span");
@@ -474,7 +469,7 @@
         function makeStatusSelect(student) {
             const select = document.createElement("select");
             select.className = "status-select";
-            select.setAttribute("aria-label", `Xaaladda ${student.fullname}`);
+            select.setAttribute("aria-label", `Xaaladda ${student.full_name}`);
             for (const status of statuses) {
                 const option = document.createElement("option");
                 option.value = status;
@@ -514,9 +509,9 @@
             button.className = "button danger row-action";
             button.type = "button";
             button.textContent = "Tirtir";
-            button.setAttribute("aria-label", `Tirtir diiwaanka ${student.fullname}`);
+            button.setAttribute("aria-label", `Tirtir diiwaanka ${student.full_name}`);
             button.addEventListener("click", async () => {
-                if (!window.confirm(`Ma hubtaa inaad tirtirayso diiwaanka ${student.fullname}?`)) return;
+                if (!window.confirm(`Ma hubtaa inaad tirtirayso diiwaanka ${student.full_name}?`)) return;
                 const reason = window.prompt("Geli sababta tirtirka (ugu yaraan 5 xaraf):");
                 if (!reason || reason.trim().length < 5) return;
                 button.disabled = true;
@@ -541,7 +536,7 @@
                 setNotice(pageNotice, "Ma jiraan diiwaanno la soo dejin karo.", "error");
                 return;
             }
-            const columns = ["fullname", "phone", "email", "gender", "country", "city", "department", "education_level", "status", "created_at"];
+            const columns = ["full_name", "phone", "email", "gender", "country", "city", "department", "education_level", "status", "created_at"];
             const headings = ["Magaca", "Telefoon", "Email", "Jinsi", "Dal", "Magaalo", "Qaybta", "Heerka", "Xaaladda", "Taariikhda"];
             const csvCell = (value) => `"${String(value ?? "").replaceAll('"', '""')}"`;
             const lines = [headings, ...currentRows.map((row) => columns.map((column) => row[column] ?? ""))]
