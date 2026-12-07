@@ -71,6 +71,34 @@ BEGIN
           AND column_name = 'education_department'
     ) THEN
         EXECUTE '
+            ALTER TABLE public.student_registrations
+            ALTER COLUMN education_department DROP NOT NULL
+        ';
+    END IF;
+
+    IF EXISTS (
+        SELECT 1 FROM information_schema.columns
+        WHERE table_schema = 'public'
+          AND table_name = 'student_registrations'
+          AND column_name = 'accept_rules'
+    ) THEN
+        EXECUTE '
+            ALTER TABLE public.student_registrations
+            ALTER COLUMN accept_rules DROP NOT NULL
+        ';
+    END IF;
+END;
+$$;
+
+DO $$
+BEGIN
+    IF EXISTS (
+        SELECT 1 FROM information_schema.columns
+        WHERE table_schema = 'public'
+          AND table_name = 'student_registrations'
+          AND column_name = 'education_department'
+    ) THEN
+        EXECUTE '
             UPDATE public.student_registrations
             SET department = COALESCE(department, education_department)
             WHERE department IS NULL

@@ -186,6 +186,18 @@ form.addEventListener("submit", async event => {
       message = "Supabase ayaan oggolayn dirida. Hubi migration-ka iyo Row Level Security.";
     } else if (error.code === "23514") {
       message = "Xogta foomka meelaysan sax ahayn. Hubi lambarka, qaybta waxbarashada, iyo xeerarka.";
+    } else if (error.code === "23502") {
+      message = "Tiir hore oo Supabase ah ayaa weli khasab ka dhigaya xog aan foomku dirin. Maamulaha ha ku dabaqo migration-ka supabase/migrations/20261207_registration_legacy_columns.sql.";
+    }
+
+    if (message === "Diristu ma guulaysan. Fadlan mar kale isku day.") {
+      const code = typeof error?.code === "string" ? error.code : "";
+      const detail = typeof error?.message === "string" ? error.message : "";
+      const diagnostic = [code, detail].filter(Boolean).join(": ");
+
+      if (diagnostic) {
+        message += " Sababta farsamo: " + diagnostic;
+      }
     }
 
     setFeedback(message, "error");
